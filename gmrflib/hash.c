@@ -628,6 +628,7 @@ mapkit_error map_ii_reallocate(map_ii *spm, mapkit_size_t newsize)
 	if (newsize <= spm->used)
 		MAPKIT_ERROR(MAPKIT_ETOOBIG);
 
+	Assert(newsize * sizeof(*spm->contents) < (size_t)PTRDIFF_MAX);
 	newcontents = (map_ii_storage *) malloc(newsize * sizeof(*spm->contents));
 	if (newcontents == NULL)
 		MAPKIT_ERROR(MAPKIT_ENOMEM);

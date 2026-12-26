@@ -1376,7 +1376,6 @@ int GMRFLib_trace_functions(const char *name)
 	}
 
 	static int not_defined = 0;
-
 	if (not_defined) {
 		return 0;
 	}
@@ -1391,7 +1390,6 @@ int GMRFLib_trace_functions(const char *name)
 			clen = GMRFLib_CACHE_LEN();
 			first = Calloc(clen, int);
 			map_stri **tmp = Calloc(clen, map_stri *);
-
 			ddefs = tmp;
 		}
 	}
@@ -1420,7 +1418,6 @@ int GMRFLib_trace_functions(const char *name)
 				not_defined = 1;
 			} else {
 				char sep1[] = ",;";
-
 				tmp = Calloc(1, map_stri);
 				map_stri_init_hint(tmp, 128);
 				char *str = def;
@@ -1429,7 +1426,6 @@ int GMRFLib_trace_functions(const char *name)
 				first[idx] = -1;
 				while ((s = strtok(str, sep1))) {
 					str = NULL;
-
 					int val = 0;
 					char *s2 = strchr(s, ':');
 					char *ss = NULL;
@@ -1457,7 +1453,6 @@ int GMRFLib_trace_functions(const char *name)
 					}
 
 					char *nm = NULL;
-
 					if (strlen(ss)) {
 						GMRFLib_sprintf(&nm, "%s", ss);
 						map_stri_set(tmp, nm, val);
@@ -1483,7 +1478,6 @@ int GMRFLib_trace_functions(const char *name)
 		return 0;
 	} else {
 		int *p = map_stri_ptr(ddefs[idx], (char *) (first[idx] == 2 ? "*" : name));
-
 		return (p ? *p : 0);
 	}
 }

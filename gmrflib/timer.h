@@ -55,8 +55,14 @@ typedef struct {
 	trace_cpu_ = GMRFLib_timer();					\
 	GMRFLib_TRACE_i("Enter, total", trace_count_);
 
-#              define GMRFLib_LEAVE_FUNCTION						\
-	trace_cpu_acc_ += (GMRFLib_timer() - trace_cpu_);		\
+#              define GMRFLib_LEAVE_FUNCTION				\
+	if (trace_count_ == 2) {					\
+		/* with this, we rewrite history and ignore the first measurement... */	\
+		/* the simple way out, is to double count the current one instead of adding it to the first one */ \
+		trace_cpu_acc_ = 2.0 * (GMRFLib_timer() - trace_cpu_);	\
+	} else {							\
+		trace_cpu_acc_ += (GMRFLib_timer() - trace_cpu_);	\
+	}								\
 	GMRFLib_TRACE_idd("Leave, count cpu/count*1E6 total", trace_count_, 1.0E6 * trace_cpu_acc_ / (double) trace_count_, trace_cpu_acc_);
 
 #       else

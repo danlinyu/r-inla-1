@@ -28,8 +28,8 @@ __BEGIN_DECLS
 	double *acc_wtime;
 } GMRFLib_adapt_nt_tp;
 
-#       define GMRFLib_OPENMP_DEFAULT_CHUNK_SIZE_GUIDED 64
-#       define GMRFLib_OPENMP_DEFAULT_CHUNK_SIZE_STATIC 64
+#       define GMRFLib_OPENMP_DEFAULT_CHUNK_SIZE_GUIDED 8
+#       define GMRFLib_OPENMP_DEFAULT_CHUNK_SIZE_STATIC 8
 
 typedef enum {
 	GMRFLib_OPENMP_STRATEGY_SMALL = 1,
@@ -41,7 +41,7 @@ typedef enum {
 	GMRFLib_OPENMP_STRATEGY_NONE
 } GMRFLib_openmp_strategy_tp;
 
-#       define GMRFLib_OPENMP_STRATEGY_NAME(num)				\
+#       define GMRFLib_OPENMP_STRATEGY_NAME(num)			\
 	((num) == GMRFLib_OPENMP_STRATEGY_SMALL ? "small" :		\
 	 ((num) == GMRFLib_OPENMP_STRATEGY_MEDIUM ? "medium" :		\
 	  ((num) == GMRFLib_OPENMP_STRATEGY_LARGE ? "large" :		\
