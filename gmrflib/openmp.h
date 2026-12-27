@@ -15,6 +15,11 @@
 
 __BEGIN_DECLS
 //*
+
+#define GMRFLib_ATOMIC_LOAD_PTR(target_ptr) __atomic_load_n((target_ptr), __ATOMIC_ACQUIRE)
+#define GMRFLib_ATOMIC_STORE_PTR(target_ptr, val) __atomic_store_n((target_ptr), (val), __ATOMIC_RELEASE)
+
+
     typedef struct {
 	char *tag;
 	int max_nt;

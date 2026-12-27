@@ -8,6 +8,8 @@ int testit(int UNUSED(argc), char **UNUSED(argv))
 
 #else
 
+#include "stress-tests/224.c"
+
 int loglikelihood_testit(int UNUSED(thread_id), int *UNUSED(lcache_idx), double *logll, double *x, int m, int UNUSED(idx), double *x_vec,
 			 double *UNUSED(y_cdf), void *UNUSED(arg))
 {
@@ -7368,6 +7370,12 @@ int testit(int argc, char **argv)
 	}
 		break;
 
+	case 224: 
+	{
+		inla_stress_test224();
+	}
+	break;
+	
 	default:
 	{
 		printf("\nNo such test: %d\n", test_no);

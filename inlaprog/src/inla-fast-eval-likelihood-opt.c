@@ -1,15 +1,5 @@
 // this is the optimized version of the inla-fast-eval-likelihood.c
 
-static inline void fe_atomic_store_ptr(double **target, double *val)
-{
-	__atomic_store_n(target, val, __ATOMIC_RELEASE);
-}
-
-static inline double *fe_atomic_load_ptr(double *const *target)
-{
-	return __atomic_load_n(target, __ATOMIC_ACQUIRE);
-}
-
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wattributes"
 __attribute__((target_clones(INLA_CLONE_TARGETS "default")))
@@ -21,11 +11,11 @@ void loglikelihood_fast_eval_stdgaussian_identity_link(int POSSIBLY_UNUSED(threa
 	inla_fast_eval_tp *e = ds->fast_eval;
 	int n = e->d_idx->n;
 
-	double *store0_ptr = fe_atomic_load_ptr(&e->store0);
+	double *store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 	if (!store0_ptr) {
 #pragma omp critical (Name_2bae132659e97e9352c315c08ae915f04249a991)
 		{
-			store0_ptr = fe_atomic_load_ptr(&e->store0);
+			store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 			if (!store0_ptr) {
 				double *mem = Calloc(3 * n, double);
 				double *pre_a = mem;
@@ -86,7 +76,7 @@ void loglikelihood_fast_eval_stdgaussian_identity_link(int POSSIBLY_UNUSED(threa
 					}
 					Free(logw);
 				}
-				fe_atomic_store_ptr(&e->store0, mem);
+				GMRFLib_ATOMIC_STORE_PTR(&e->store0, mem);
 				store0_ptr = mem;
 			}
 		}
@@ -128,11 +118,11 @@ void loglikelihood_fast_eval_gaussian_identity_link(int thread_id, int nt, void 
 	int n = e->d_idx->n;
 	double lprec, prec;
 
-	double *store0_ptr = fe_atomic_load_ptr(&e->store0);
+	double *store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 	if (!store0_ptr) {
 #pragma omp critical (Name_f29d11438ebc09b2d2fcbd1b59de7b0f1638b365)
 		{
-			store0_ptr = fe_atomic_load_ptr(&e->store0);
+			store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 			if (!store0_ptr) {
 				double *mem = Calloc(3 * n, double);
 				double *logw = mem;
@@ -147,7 +137,7 @@ void loglikelihood_fast_eval_gaussian_identity_link(int thread_id, int nt, void 
 					y_pre[i] = yi;
 					half_y2[i] = 0.5 * yi * yi;
 				}
-				fe_atomic_store_ptr(&e->store0, mem);
+				GMRFLib_ATOMIC_STORE_PTR(&e->store0, mem);
 				store0_ptr = mem;
 			}
 		}
@@ -278,11 +268,11 @@ void loglikelihood_fast_eval_poisson_log_link(int POSSIBLY_UNUSED(thread_id), in
 	inla_fast_eval_tp *e = ds->fast_eval;
 	int n = e->d_idx->n;
 
-	double *store0_ptr = fe_atomic_load_ptr(&e->store0);
+	double *store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 	if (!store0_ptr) {
 #pragma omp critical (Name_aaab16d4d530d920a8e4b175a86ae6fdb937969f)
 		{
-			store0_ptr = fe_atomic_load_ptr(&e->store0);
+			store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 			if (!store0_ptr) {
 				double *tmp = Calloc(n, double);
 				double *tmpp = Calloc(n, double);
@@ -310,7 +300,7 @@ void loglikelihood_fast_eval_poisson_log_link(int POSSIBLY_UNUSED(thread_id), in
 					e->zeroE = NULL;
 				}
 				e->store1 = tmpp;	       /* y * (logE + offset) - log(y!) */
-				fe_atomic_store_ptr(&e->store0, tmp);	/* logE + offset */
+				GMRFLib_ATOMIC_STORE_PTR(&e->store0, tmp);	/* logE + offset */
 				store0_ptr = tmp;
 			}
 		}
@@ -454,11 +444,11 @@ void loglikelihood_fast_eval_binomial_logit_link(int POSSIBLY_UNUSED(thread_id),
 	inla_fast_eval_tp *e = ds->fast_eval;
 	int n = e->d_idx->n;
 
-	double *store0_ptr = fe_atomic_load_ptr(&e->store0);
+	double *store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 	if (!store0_ptr) {
 #pragma omp critical (Name_d524d7d00cff3e0d3400009dc9b3187c4b84fa49)
 		{
-			store0_ptr = fe_atomic_load_ptr(&e->store0);
+			store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 			if (!store0_ptr) {
 				double *tmp = Calloc(n, double);
 				double *tmpp = Calloc(n, double);
@@ -472,7 +462,7 @@ void loglikelihood_fast_eval_binomial_logit_link(int POSSIBLY_UNUSED(thread_id),
 					tmpp[i] = e->nb[i] - e->y[i];
 				}
 				e->store1 = tmpp;	       /* nb - y */
-				fe_atomic_store_ptr(&e->store0, tmp);	/* log(n choose y) + y * offset */
+				GMRFLib_ATOMIC_STORE_PTR(&e->store0, tmp);	/* log(n choose y) + y * offset */
 				store0_ptr = tmp;
 			}
 		}
@@ -631,11 +621,11 @@ void loglikelihood_fast_eval_nbinomial_log_link(int thread_id, int nt, void *arg
 	const double *RESTRICT E = e->E;
 	const double *RESTRICT S = e->S;
 
-	double *store0_ptr = fe_atomic_load_ptr(&e->store0);
+	double *store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 	if (!store0_ptr) {
 #pragma omp critical (Name_4a6ff8f1e880df0284478deb75aefa66c60debcb)
 		{
-			store0_ptr = fe_atomic_load_ptr(&e->store0);
+			store0_ptr = GMRFLib_ATOMIC_LOAD_PTR(&e->store0);
 			if (!store0_ptr) {
 				double *tmp = Calloc(n, double);
 				double *tmpp = Calloc(n, double);
@@ -648,7 +638,7 @@ void loglikelihood_fast_eval_nbinomial_log_link(int thread_id, int nt, void *arg
 					tmpp[i] = my_gsl_sf_lnfact((int) y[i]);
 				}
 				e->store1 = tmpp;	       /* log(y!) */
-				fe_atomic_store_ptr(&e->store0, tmp);	/* log(E) + offset */
+				GMRFLib_ATOMIC_STORE_PTR(&e->store0, tmp);	/* log(E) + offset */
 				store0_ptr = tmp;
 			}
 		}
